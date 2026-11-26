@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy Birthday, Klyde!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-abyss: #030914;
+      --bg-midnight: #081833;
+      --bg-royal: #102e5e;
+      --blue-ice: #dceeff;
+      --blue-sky: #7cc4fa;
+      --blue-sapphire: #2563eb;
+      --mint-accent: #6ee7b7;
+      --mint-soft: rgba(110, 231, 183, 0.25);
+      --rose-bright: #e01e3c;
+      --rose-deep: #5c0412;
+      --glass-bg: rgba(7, 20, 44, 0.74);
+      --glass-border: rgba(124, 196, 250, 0.34);
+      --text-light: #f2f8ff;
+      --text-muted: #bad6f2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: radial-gradient(ellipse at 50% 88%, #163d7a 0%, #091b3b 48%, #030914 100%);
+      color: var(--text-light);
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.65;
+    }
+
+    /* ================= BLUE PARIS NIGHT BACKDROP ================= */
+    .paris-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .sky-glow {
+      position: absolute;
+      bottom: 12%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 140vw;
+      height: 55vh;
+      background: radial-gradient(ellipse at center, rgba(78, 168, 222, 0.28) 0%, rgba(37, 99, 235, 0.16) 45%, transparent 75%);
+      filter: blur(28px);
+    }
+
+    .paris-skyline-svg {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      min-width: 900px;
+      max-width: 1920px;
+      height: 88vh;
+      opacity: 0.82;
+      filter: blur(0.5px);
+    }
+
+    .eiffel-beacon {
+      transform-origin: 500px 92px;
+      animation: sweepBeam 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes sweepBeam {
+      0% { transform: rotate(-22deg); opacity: 0.45; }
+      50% { opacity: 0.78; }
+      100% { transform: rotate(22deg); opacity: 0.45; }
+    }
+
+    .bokeh-layer {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 14% 78%, rgba(124, 196, 250, 0.25) 0, rgba(124, 196, 250, 0) 26px),
+        radial-gradient(circle at 24% 83%, rgba(110, 231, 183, 0.14) 0, rgba(110, 231, 183, 0) 34px),
+        radial-gradient(circle at 76% 80%, rgba(147, 197, 253, 0.26) 0, rgba(147, 197, 253, 0) 32px),
+        radial-gradient(circle at 86% 75%, rgba(110, 231, 183, 0.15) 0, rgba(110, 231, 183, 0) 22px),
+        radial-gradient(circle at 38% 74%, rgba(186, 230, 253, 0.18) 0, rgba(186, 230, 253, 0) 18px),
+        radial-gradient(circle at 63% 76%, rgba(186, 230, 253, 0.2) 0, rgba(186, 230, 253, 0) 24px);
+      filter: blur(3px);
+    }
+
+    .vignette-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 42%, transparent 38%, rgba(2, 6, 16, 0.76) 100%);
+    }
+
+    /* ================= FALLING PETALS CANVAS ================= */
+    #petalsCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* ================= MAIN RESPONSIVE CONTAINER ================= */
+    .page-wrapper {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: clamp(24px, 5vw, 56px) clamp(16px, 4vw, 32px) calc(56px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: clamp(32px, 6vw, 56px);
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero-section {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: clamp(6px, 2vh, 20px);
+    }
+
+    .hero-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3.3rem, 9.5vw, 5.7rem);
+      font-weight: 400;
+      line-height: 1.08;
+      background: linear-gradient(180deg, #ffffff 0%, #bae6fd 52%, #60a5fa 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.72));
+      margin-bottom: 8px;
+    }
+
+    /* Realistic Hero Rose Container */
+    .hero-rose-stage {
+      position: relative;
+      width: clamp(210px, 46vw, 275px);
+      height: clamp(250px, 54vw, 325px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-rose-stage:hover {
+      transform: scale(1.04);
+    }
+
+    .hero-rose-stage:active {
+      transform: scale(0.97);
+    }
+
+    .rose-aura {
+      position: absolute;
+      width: 80%;
+      height: 80%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(224, 30, 60, 0.34) 0%, rgba(96, 165, 250, 0.2) 52%, transparent 74%);
+      filter: blur(18px);
+      animation: pulseAura 4s ease-in-out infinite;
+    }
+
+    @keyframes pulseAura {
+      0%, 100% { transform: scale(0.95); opacity: 0.78; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    .hero-rose-svg {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.78));
+      animation: gentleSway 6s ease-in-out infinite;
+    }
+
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(-1.5deg) translateY(0px); }
+      50% { transform: rotate(1.8deg) translateY(-5px); }
+    }
+
+    .tap-hint {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blue-sky);
+      opacity: 0.9;
+    }
+
+    /* ================= LUXURY BLUE GLASS CARD ================= */
+    .luxury-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 26px;
+      padding: clamp(24px, 5vw, 46px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(186, 230, 253, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-corner {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: var(--mint-accent);
+      border-style: solid;
+      opacity: 0.6;
+      pointer-events: none;
+    }
+    .corner-tl { top: 14px; left: 14px; border-width: 1.5px 0 0 1.5px; border-top-left-radius: 8px; }
+    .corner-tr { top: 14px; right: 14px; border-width: 1.5px 1.5px 0 0; border-top-right-radius: 8px; }
+    .corner-bl { bottom: 14px; left: 14px; border-width: 0 0 1.5px 1.5px; border-bottom-left-radius: 8px; }
+    .corner-br { bottom: 14px; right: 14px; border-width: 0 1.5px 1.5px 0; border-bottom-right-radius: 8px; }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: clamp(20px, 4vw, 30px);
+    }
+
+    .section-kicker {
+      font-size: 0.74rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--mint-accent);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.85rem, 4.8vw, 2.65rem);
+      font-weight: 600;
+      color: var(--blue-ice);
+      line-height: 1.18;
+    }
+
+    .blue-divider {
+      width: 96px;
+      height: 1.5px;
+      margin: 14px auto 0;
+      background: linear-gradient(90deg, transparent, var(--blue-sky), var(--mint-accent), var(--blue-sky), transparent);
+    }
+
+    /* ================= FRIENDLY BIRTHDAY LETTER SECTION ================= */
+    .letter-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.22rem, 3.1vw, 1.48rem);
+      line-height: 1.82;
+      color: #f0f7ff;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .letter-salutation {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.1rem, 5vw, 2.75rem);
+      color: var(--blue-sky);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .letter-body p {
+      margin-bottom: 18px;
+    }
+
+    .letter-highlight {
+      color: #a7f3d0;
+      font-weight: 600;
+      font-style: italic;
+    }
+
+    .letter-signoff {
+      margin-top: 26px;
+      text-align: right;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.15rem, 2.8vw, 1.35rem);
+      color: var(--text-muted);
+    }
+
+    .signature-editable {
+      display: inline-block;
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.1rem, 5vw, 2.65rem);
+      color: var(--blue-sky);
+      margin-top: 4px;
+      padding: 2px 10px;
+      border-bottom: 1px dashed rgba(110, 231, 183, 0.55);
+      cursor: text;
+      outline: none;
+      transition: background 0.25s ease;
+    }
+
+    .signature-editable:focus {
+      background: rgba(124, 196, 250, 0.14);
+      border-radius: 6px;
+    }
+
+    /* ================= 3D CURVED AUTO-SCROLLING CAROUSEL ================= */
+    .curved-carousel-section {
+      position: relative;
+      width: 100%;
+    }
+
+    .curved-stage {
+      position: relative;
+      width: 100%;
+      height: clamp(390px, 64vw, 500px);
+      perspective: 1300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .curved-card {
+      position: absolute;
+      width: clamp(240px, 46vw, 330px);
+      height: clamp(350px, 58vw, 455px);
+      border-radius: 22px;
+      background: linear-gradient(165deg, rgba(15, 40, 82, 0.94), rgba(5, 14, 32, 0.98));
+      border: 1px solid rgba(124, 196, 250, 0.35);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.78);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition:
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.75s ease,
+        filter 0.75s ease,
+        border-color 0.5s ease;
+      cursor: pointer;
+      will-change: transform, opacity;
+    }
+
+    .curved-card.is-active {
+      border-color: var(--mint-accent);
+      box-shadow:
+        0 26px 56px rgba(0, 0, 0, 0.85),
+        0 0 28px rgba(110, 231, 183, 0.22);
+      cursor: default;
+    }
+
+    .curved-photo-box {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #050e21;
+    }
+
+    .curved-ambient {
+      position: absolute;
+      inset: -18px;
+      background-size: cover;
+      background-position: center;
+      filter: blur(20px) brightness(0.45) saturate(1.2);
+      transform: scale(1.1);
+      z-index: 1;
+    }
+
+    .curved-img {
+      position: relative;
+      z-index: 2;
+      max-width: 92%;
+      max-height: 92%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 1.5px solid rgba(186, 230, 253, 0.45);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.75);
+    }
+
+    .curved-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 3;
+      background: rgba(4, 12, 28, 0.78);
+      border: 1px solid rgba(110, 231, 183, 0.45);
+      color: var(--mint-accent);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .curved-caption {
+      padding: 13px 16px;
+      background: rgba(5, 14, 30, 0.96);
+      border-top: 1px solid rgba(124, 196, 250, 0.22);
+      text-align: center;
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .curved-caption span {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(0.98rem, 2.3vw, 1.14rem);
+      line-height: 1.35;
+      color: var(--blue-ice);
+      outline: none;
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .carousel-nav-btn {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(124, 196, 250, 0.45);
+      background: rgba(8, 24, 51, 0.85);
+      color: var(--blue-ice);
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+    }
+
+    .carousel-nav-btn:hover {
+      background: var(--blue-sapphire);
+      border-color: var(--mint-accent);
+      transform: scale(1.08);
+    }
+
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: 1px solid var(--blue-sky);
+      background: rgba(124, 196, 250, 0.2);
+      cursor: pointer;
+      transition: all 0.35s ease;
+    }
+
+    .carousel-dot.active {
+      width: 22px;
+      background: linear-gradient(90deg, var(--blue-sky), var(--mint-accent));
+      border-color: var(--mint-accent);
+    }
+
+    .autoplay-status {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      opacity: 0.75;
+    }
+
+    /* ================= INTERACTIVE 6 RED ROSES BOUQUET ================= */
+    .bouquet-counter {
+      text-align: center;
+      font-size: 0.84rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--mint-accent);
+      margin-bottom: 22px;
+    }
+
+    .roses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(14px, 3vw, 22px);
+    }
+
+    @media (max-width: 720px) {
+      .roses-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 430px) {
+      .roses-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .rose-card {
+      background: linear-gradient(160deg, rgba(13, 36, 74, 0.82), rgba(5, 15, 34, 0.92));
+      border: 1px solid rgba(124, 196, 250, 0.28);
+      border-radius: 18px;
+      padding: 20px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 215px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .rose-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--mint-accent);
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.3);
+    }
+
+    .rose-card.bloomed {
+      background: linear-gradient(160deg, rgba(22, 56, 112, 0.9), rgba(8, 22, 48, 0.96));
+      border-color: var(--mint-accent);
+    }
+
+    .mini-rose-svg {
+      width: 76px;
+      height: 86px;
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.65));
+    }
+
+    .rose-card.bloomed .mini-rose-svg {
+      transform: scale(1.16) rotate(6deg);
+    }
+
+    .rose-label {
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--blue-sky);
+      margin-top: 8px;
+    }
+
+    .rose-note {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.12rem;
+      line-height: 1.45;
+      color: var(--text-light);
+      margin-top: 10px;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.45s ease;
+    }
+
+    .rose-card.bloomed .rose-note {
+      opacity: 1;
+      max-height: 140px;
+    }
+
+    .rose-card.bloomed .rose-prompt {
+      display: none;
+    }
+
+    .rose-prompt {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    /* ================= PARIS BIRTHDAY WISH & CANDLE FINALE ================= */
+    .wish-section {
+      text-align: center;
+    }
+
+    .cake-stage {
+      margin: 10px auto 18px;
+      width: 190px;
+      height: 175px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      cursor: pointer;
+    }
+
+    .candle-flame {
+      width: 18px;
+      height: 30px;
+      background: radial-gradient(ellipse at 50% 70%, #ffffff 0%, #bae6fd 38%, #38bdf8 78%, rgba(56, 189, 248, 0) 100%);
+      border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
+      box-shadow: 0 0 22px #7dd3fc, 0 0 44px rgba(110, 231, 183, 0.65);
+      animation: flickerFlame 0.18s infinite alternate;
+      transform-origin: bottom center;
+      margin-bottom: 2px;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .candle-flame.blown-out {
+      opacity: 0;
+      transform: scale(0.1) translateY(-14px);
+      animation: none;
+    }
+
+    @keyframes flickerFlame {
+      0% { transform: scale(1) rotate(-2deg); }
+      100% { transform: scale(1.06, 0.95) rotate(2.5deg); }
+    }
+
+    .wish-btn {
+      background: linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border: 1px solid var(--mint-accent);
+      padding: 14px 32px;
+      border-radius: 999px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.45);
+      transition: all 0.3s ease;
+    }
+
+    .wish-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(56, 189, 248, 0.55);
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    }
+
+    .wish-message {
+      margin-top: 20px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.3rem, 3.4vw, 1.65rem);
+      color: var(--mint-accent);
+      min-height: 2.2em;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.6s ease;
+    }
+
+    .wish-message.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(186, 230, 253, 0.58);
+      padding-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BLUE PARIS NIGHT BACKDROP -->
+  <div class="paris-backdrop" aria-hidden="true">
+    <div class="sky-glow"></div>
+    <svg class="paris-skyline-svg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="eiffelGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.72" />
+          <stop offset="40%" stop-color="#2563eb" stop-opacity="0.75" />
+          <stop offset="100%" stop-color="#040c1a" stop-opacity="0.96" />
+        </linearGradient>
+        <linearGradient id="beaconGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.34" />
+          <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="seineGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#091b3b" stop-opacity="0.9" />
+          <stop offset="50%" stop-color="#13336b" stop-opacity="0.94" />
+          <stop offset="100%" stop-color="#030914" stop-opacity="1" />
+        </linearGradient>
+      </defs>
+
+      <!-- Moon -->
+      <circle cx="760" cy="135" r="24" fill="#e0f2fe" opacity="0.22" />
+      <circle cx="760" cy="135" r="11" fill="#f0f9ff" opacity="0.72" />
+
+      <!-- Eiffel Tower Spotlight Beacon -->
+      <g class="eiffel-beacon">
+        <polygon points="500,92 860,35 860,150" fill="url(#beaconGrad)" />
+        <polygon points="500,92 140,35 140,150" fill="url(#beaconGrad)" />
+      </g>
+
+      <!-- Eiffel Tower Silhouette -->
+      <g fill="url(#eiffelGrad)">
+        <rect x="498.5" y="72" width="3" height="32" />
+        <circle cx="500" cy="92" r="5" fill="#e0f2fe" opacity="0.92" />
+        <path d="M493 104 L507 104 L515 245 L485 245 Z" />
+        <rect x="478" y="245" width="44" height="8" rx="2" />
+        <path d="M483 253 L517 253 L538 380 L462 380 Z" />
+        <rect x="452" y="380" width="96" height="11" rx="2" />
+        <path d="M458 391 L486 391 L452 535 L414 535 Z" />
+        <path d="M542 391 L514 391 L548 535 L586 535 Z" />
+        <path d="M466 475 Q500 422 534 475 L542 535 L524 535 Q500 452 476 535 L458 535 Z" />
+      </g>
+
+      <!-- Parisian Rooftops -->
+      <path d="M0 535 L0 478 L45 478 L55 462 L110 462 L120 478 L185 478 L185 452 L245 452 L255 475 L330 475 L340 465 L395 465 L405 535 Z" fill="#040b18" opacity="0.94" />
+      <path d="M595 535 L605 468 L665 468 L675 454 L735 454 L745 476 L815 476 L825 460 L895 460 L908 480 L1000 480 L1000 535 Z" fill="#040b18" opacity="0.94" />
+
+      <!-- Seine River & Blue/Mint Reflections -->
+      <rect x="0" y="535" width="1000" height="165" fill="url(#seineGrad)" />
+      <g fill="#7dd3fc" opacity="0.24">
+        <ellipse cx="500" cy="560" rx="46" ry="2.5" />
+        <ellipse cx="496" cy="582" rx="64" ry="3" />
+        <ellipse cx="504" cy="608" rx="52" ry="2.5" />
+        <ellipse cx="498" cy="638" rx="76" ry="3.5" />
+        <ellipse cx="220" cy="575" rx="34" ry="2" fill="#6ee7b7" />
+        <ellipse cx="785" cy="590" rx="38" ry="2" fill="#6ee7b7" />
+      </g>
+    </svg>
+    <div class="bokeh-layer"></div>
+    <div class="vignette-overlay"></div>
+  </div>
+
+  <!-- FLOATING VELVET ROSE PETALS CANVAS -->
+  <canvas id="petalsCanvas"></canvas>
+
+  <!-- MAIN CONTENT -->
+  <main class="page-wrapper">
+
+    <!-- 1. HERO SECTION -->
+    <header class="hero-section">
+      <h1 class="hero-title">Happy Birthday, Klyde!</h1>
+      <div class="hero-rose-stage" id="heroRose" title="Tap the rose for a petal shower">
+        <div class="rose-aura"></div>
+        <svg class="hero-rose-svg" viewBox="0 0 300 350" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="petalOuter" cx="50%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#e82442" />
+              <stop offset="48%" stop-color="#9e0820" />
+              <stop offset="85%" stop-color="#4d020e" />
+              <stop offset="100%" stop-color="#290006" />
+            </radialGradient>
+            <radialGradient id="petalMid" cx="45%" cy="25%" r="72%">
+              <stop offset="0%" stop-color="#ff3b58" />
+              <stop offset="42%" stop-color="#b80b26" />
+              <stop offset="88%" stop-color="#5c0311" />
+              <stop offset="100%" stop-color="#330008" />
+            </radialGradient>
+            <radialGradient id="petalHeart" cx="50%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#ff5972" />
+              <stop offset="50%" stop-color="#c40e2b" />
+              <stop offset="100%" stop-color="#47010c" />
+            </radialGradient>
+            <!-- Subtle Mint-Tinted Botanical Stem & Leaves -->
+            <linearGradient id="stemGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#134e4a" />
+              <stop offset="45%" stop-color="#34d399" />
+              <stop offset="100%" stop-color="#0f3d3a" />
+            </linearGradient>
+            <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#6ee7b7" />
+              <stop offset="55%" stop-color="#10b981" />
+              <stop offset="100%" stop-color="#064e3b" />
+            </linearGradient>
+            <radialGradient id="dewDrop" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+              <stop offset="45%" stop-color="#e0f2fe" stop-opacity="0.5" />
+              <stop offset="100%" stop-color="#7a0416" stop-opacity="0.7" />
+            </radialGradient>
+          </defs>
+
+          <!-- Botanical Stem & Thorns -->
+          <path d="M150 175 Q145 255 154 342" stroke="url(#stemGrad)" stroke-width="8" stroke-linecap="round" fill="none" />
+          <path d="M148 225 L136 220 L147 234 Z" fill="#10b981" />
+          <path d="M151 278 L164 273 L152 287 Z" fill="#059669" />
+
+          <!-- Left & Right Mint-Accented Rose Leaves -->
+          <g>
+            <path d="M148 242 C115 225, 76 232, 66 254 C88 266, 124 262, 148 242 Z" fill="url(#leafGrad)" />
+            <path d="M148 242 Q108 244 68 253" stroke="#a7f3d0" stroke-width="1.2" fill="none" opacity="0.75" />
+          </g>
+          <g>
+            <path d="M151 264 C184 246, 224 252, 236 274 C212 288, 176 284, 151 264 Z" fill="url(#leafGrad)" />
+            <path d="M151 264 Q192 266 234 273" stroke="#a7f3d0" stroke-width="1.2" fill="none" opacity="0.75" />
+          </g>
+
+          <!-- Green Sepals -->
+          <path d="M126 172 Q105 190 95 186 Q112 172 132 166 Z" fill="#059669" />
+          <path d="M174 172 Q195 190 205 186 Q188 172 168 166 Z" fill="#059669" />
+          <path d="M150 176 Q146 202 150 208 Q155 200 154 176 Z" fill="#10b981" />
+
+          <!-- Outer Velvet Petals -->
+          <path d="M150 176 C84 176, 62 114, 96 76 C122 48, 178 48, 204 76 C238 114, 216 176, 150 176 Z" fill="url(#petalOuter)" />
+          <path d="M92 104 C66 122, 74 168, 124 176 C104 152, 98 126, 92 104 Z" fill="url(#petalOuter)" />
+          <path d="M208 104 C234 122, 226 168, 176 176 C196 152, 202 126, 208 104 Z" fill="url(#petalOuter)" />
+
+          <!-- Mid Cupped Velvet Petals -->
+          <path d="M150 168 C98 164, 86 106, 114 78 C136 58, 164 58, 186 78 C214 106, 202 164, 150 168 Z" fill="url(#petalMid)" />
+          <path d="M104 96 C92 124, 108 162, 150 166 C126 146, 114 120, 104 96 Z" fill="url(#petalOuter)" opacity="0.92" />
+          <path d="M196 96 C208 124, 192 162, 150 166 C174 146, 186 120, 196 96 Z" fill="url(#petalOuter)" opacity="0.92" />
+
+          <!-- Inner Spiral Rose Heart -->
+          <path d="M150 154 C114 150, 108 104, 130 84 C146 70, 168 74, 176 92 C188 116, 176 150, 150 154 Z" fill="url(#petalHeart)" />
+          <path d="M126 96 C118 118, 130 144, 154 146 C140 132, 132 114, 126 96 Z" fill="#47020d" opacity="0.78" />
+          <path d="M150 86 C136 88, 132 108, 144 120 C156 130, 170 116, 164 100 C160 90, 154 86, 150 86 Z" fill="url(#petalMid)" />
+          <path d="M148 94 C142 96, 142 106, 150 110 C157 112, 160 102, 154 96 Z" fill="#3b010a" />
+
+          <!-- Subtle Velvet Rim Highlights -->
+          <path d="M97 78 C122 50, 178 50, 203 78" stroke="#ff7a8f" stroke-width="1.4" fill="none" opacity="0.55" />
+          <path d="M115 80 C136 60, 164 60, 185 80" stroke="#ff8fa0" stroke-width="1.3" fill="none" opacity="0.6" />
+
+          <!-- Dewdrops -->
+          <ellipse cx="118" cy="116" rx="4.2" ry="5.5" fill="url(#dewDrop)" />
+          <circle cx="116.8" cy="114.2" r="1.4" fill="#ffffff" />
+          <ellipse cx="182" cy="128" rx="3.4" ry="4.4" fill="url(#dewDrop)" />
+          <circle cx="181" cy="126.5" r="1.1" fill="#ffffff" />
+        </svg>
+      </div>
+      <span class="tap-hint">✦ Tap the rose to scatter petals ✦</span>
+    </header>
+
+    <!-- 2. FRIENDLY BIRTHDAY LETTER -->
+    <section class="luxury-card" aria-label="Birthday Message">
+      <div class="card-corner corner-tl"></div>
+      <div class="card-corner corner-tr"></div>
+      <div class="card-corner corner-bl"></div>
+      <div class="card-corner corner-br"></div>
+
+      <div class="section-header">
+        <h2 class="section-title">Cheers to Another Year, Klyde!</h2>
+        <div class="blue-divider"></div>
+      </div>
+
+      <div class="letter-body">
+        <span class="letter-salutation">Happy Birthday, Klyde!</span>
+        <p>
+          Happiest birthday, Borgs! Enjoy your day good luck on everything you’ve been hoping for.
+        </p>
+        <p>
+          Always remember that <span class="letter-highlight">you deserve all the good things in life,</span> every goal you’re chasing and every happiness is coming on your way. <span class="letter-highlight">Thank you for being there when things went toinksss</span>. Enjoy your special day, Klyde!
+        </p>
+
+        <div class="letter-signoff">
+          Always cheering you on,<br />
+          <span class="signature-editable" contenteditable="true" spellcheck="false" title="Tap to edit your name">Kent</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ELEGANT 3D CURVED AUTO-SCROLLING CAROUSEL (11 PHOTOS) -->
+    <section class="luxury-card curved-carousel-section" aria-label="Birthday Gallery">
+      <div class="card-corner corner-tl"></div>
+      <div class="card-corner corner-tr"></div>
+      <div class="card-corner corner-bl"></div>
+      <div class="card-corner corner-br"></div>
+
+      <div class="section-header">
+        <h2 class="section-title">Klyde’s Birthday Carousel</h2>
+        <div class="blue-divider"></div>
+      </div>
+
+      <div class="curved-stage" id="curvedStage"></div>
+
+      <div class="carousel-controls">
+        <button class="carousel-nav-btn" id="prevBtn" aria-label="Previous slide">&#10094;</button>
+        <div class="carousel-dots" id="carouselDots"></div>
+        <button class="carousel-nav-btn" id="nextBtn" aria-label="Next slide">&#10095;</button>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE 6 VELVET RED ROSES BOUQUET -->
+    <section class="luxury-card" aria-label="Six Red Roses Bouquet">
+      <div class="card-corner corner-tl"></div>
+      <div class="card-corner corner-tr"></div>
+      <div class="card-corner corner-bl"></div>
+      <div class="card-corner corner-br"></div>
+
+      <div class="section-header">
+        <span class="section-kicker">Six Velvet Blooms For Klyde</span>
+        <h2 class="section-title">Tap Each Red Rose to Open Its Wish</h2>
+        <div class="blue-divider"></div>
+      </div>
+
+      <div class="bouquet-counter" id="bouquetCounter">0 of 6 Roses Bloomed</div>
+
+      <div class="roses-grid" id="rosesGrid"></div>
+    </section>
+
+    <!-- 5. PARIS BIRTHDAY CANDLE WISH FINALE -->
+    <section class="luxury-card wish-section" aria-label="Make a Birthday Wish">
+      <div class="card-corner corner-tl"></div>
+      <div class="card-corner corner-tr"></div>
+      <div class="card-corner corner-bl"></div>
+      <div class="card-corner corner-br"></div>
+
+      <div class="section-header">
+        <span class="section-kicker">Sous les Étoiles de Paris</span>
+        <h2 class="section-title">Close Your Eyes &amp; Make a Wish</h2>
+        <div class="blue-divider"></div>
+      </div>
+
+      <div class="cake-stage" id="cakeStage" title="Tap to blow out your birthday candle">
+        <div class="candle-flame" id="candleFlame"></div>
+        <svg width="170" height="125" viewBox="0 0 170 125">
+          <!-- Candle Stick -->
+          <rect x="79" y="6" width="12" height="36" rx="4" fill="#f0f9ff" stroke="#6ee7b7" stroke-width="1.2" />
+          <path d="M79 14 L91 20 M79 24 L91 30 M79 34 L91 40" stroke="#2563eb" stroke-width="2" />
+          <!-- Top Tier -->
+          <rect x="42" y="42" width="86" height="34" rx="10" fill="#1d4ed8" stroke="#7dd3fc" stroke-width="1.2" />
+          <path d="M42 52 Q53 62 64 52 Q75 62 85 52 Q96 62 107 52 Q118 62 128 52 L128 46 Q128 42 120 42 L50 42 Q42 42 42 46 Z" fill="#e0f2fe" />
+          <!-- Bottom Tier -->
+          <rect x="24" y="76" width="122" height="38" rx="12" fill="#0f295c" stroke="#6ee7b7" stroke-width="1.4" />
+          <path d="M24 86 Q39 97 54 86 Q69 97 85 86 Q101 97 116 86 Q131 97 146 86 L146 80 Q146 76 138 76 L32 76 Q24 76 24 80 Z" fill="#bae6fd" />
+          <!-- Mint-Trimmed Cake Plate -->
+          <ellipse cx="85" cy="116" rx="76" ry="6" fill="#6ee7b7" opacity="0.8" />
+        </svg>
+      </div>
+
+      <button class="wish-btn" id="wishBtn">Blow Out Candle &amp; Make Your Wish</button>
+      <p class="wish-message" id="wishMessage">
+        May every single wish you made tonight come true! 💙🌹
+      </p>
+    </section>
+
+    <footer class="footer-note">
+      Happy Birthday, Klyde! • From Clydes
+    </footer>
+  </main>
+
+  <script>
+    /* ================= 1. REALISTIC FALLING ROSE PETALS & BURSTS ================= */
+    const canvas = document.getElementById('petalsCanvas');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      updateCurvedCarousel();
+    });
+
+    const petals = [];
+    const petalPalette = [
+      { light: '#e82442', mid: '#9e0820', dark: '#4a020d' },
+      { light: '#cf1532', mid: '#820519', dark: '#3b010a' },
+      { light: '#f23854', mid: '#b00b26', dark: '#570310' }
+    ];
+
+    function createPetal(x, y, isBurst = false) {
+      const shade = petalPalette[Math.floor(Math.random() * petalPalette.length)];
+      return {
+        x: x !== undefined ? x : Math.random() * width,
+        y: y !== undefined ? y : -25 - Math.random() * height,
+        size: isBurst ? 9 + Math.random() * 9 : 10 + Math.random() * 11,
+        vx: isBurst ? (Math.random() - 0.5) * 7.5 : (Math.random() - 0.5) * 0.9,
+        vy: isBurst ? -2.5 - Math.random() * 4.5 : 0.9 + Math.random() * 1.4,
+        gravity: isBurst ? 0.14 : 0,
+        rotation: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.045,
+        flip: Math.random() * Math.PI,
+        vFlip: 0.02 + Math.random() * 0.03,
+        swayOffset: Math.random() * Math.PI * 2,
+        shade,
+        isBurst,
+        alpha: 1
+      };
+    }
+
+    const initialCount = Math.min(34, Math.floor(width / 32));
+    for (let i = 0; i < initialCount; i++) {
+      petals.push(createPetal());
+    }
+
+    function scatterPetals(cx, cy, count = 24) {
+      for (let i = 0; i < count; i++) {
+        petals.push(createPetal(cx, cy, true));
+      }
+    }
+
+    function drawVelvetPetal(p) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rotation);
+      ctx.scale(1, Math.max(0.28, Math.abs(Math.cos(p.flip))));
+      ctx.globalAlpha = p.alpha;
+
+      const s = p.size;
+      const grad = ctx.createRadialGradient(-s * 0.2, -s * 0.3, s * 0.1, 0, 0, s * 1.15);
+      grad.addColorStop(0, p.shade.light);
+      grad.addColorStop(0.6, p.shade.mid);
+      grad.addColorStop(1, p.shade.dark);
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(0, -s);
+      ctx.bezierCurveTo(s * 0.95, -s * 0.85, s * 1.05, s * 0.35, 0, s);
+      ctx.bezierCurveTo(-s * 1.05, s * 0.35, -s * 0.95, -s * 0.85, 0, -s);
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(255, 170, 185, 0.22)';
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.moveTo(0, -s * 0.72);
+      ctx.quadraticCurveTo(s * 0.12, 0, 0, s * 0.78);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function animatePetals() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = petals.length - 1; i >= 0; i--) {
+        const p = petals[i];
+        p.swayOffset += 0.022;
+        p.vy += p.gravity;
+        p.x += p.vx + (p.isBurst ? 0 : Math.sin(p.swayOffset) * 0.55);
+        p.y += p.vy;
+        p.rotation += p.vRot;
+        p.flip += p.vFlip;
+
+        if (p.isBurst) {
+          p.vx *= 0.985;
+          if (p.y > height * 0.75) p.alpha -= 0.015;
+          if (p.alpha <= 0 || p.y > height + 40) {
+            petals.splice(i, 1);
+            continue;
+          }
+        } else if (p.y > height + 30) {
+          p.y = -25;
+          p.x = Math.random() * width;
+        }
+
+        drawVelvetPetal(p);
+      }
+
+      requestAnimationFrame(animatePetals);
+    }
+    animatePetals();
+
+    const heroRose = document.getElementById('heroRose');
+    heroRose.addEventListener('click', () => {
+      const rect = heroRose.getBoundingClientRect();
+      scatterPetals(rect.left + rect.width / 2, rect.top + rect.height * 0.42, 28);
+    });
+
+    /* ================= 2. 3D CURVED AUTO-SCROLLING CAROUSEL (11 PHOTOS) ================= */
+    const slidesData = [
+      {
+        src: '1st.png',
+        caption: '“Halimaw ang face card.happy birthday to the morena of the day!”'
+      },
+      {
+        src: '2nd.png',
+        caption: '“Classy, confident, pwede mo na ko ma hatagan service water.”'
+      },
+      {
+        src: '3rd.png',
+        caption: '“Postura muna before mag CR.”'
+      },
+      {
+        src: '4th.png',
+        caption: '“OKAY BFF”'
+      },
+      {
+        src: '5th.png',
+        caption: '“Same ta fav pose mag mirror shot.”'
+      },
+      {
+        src: '6th.png',
+        caption: '“WOW, close close sila”'
+      },
+      {
+        src: '7th.png',
+        caption: '“Kapoy hulat borgs, Personal Assistant ba ako?!”'
+      },
+      {
+        src: '8th.png',
+        caption: 'Thank you so much sa pa talaba, Borgyyy!”'
+      },
+      {
+        src: '9th.png',
+        caption: '“Wla wala wala, puti make up mo.HAHAHA”'
+      },
+      {
+        src: '10th.png',
+        caption: '“TYSM sa pag upod! My Iloilo City Map”'
+      },
+      {
+        src: '11th.png',
+        caption: '“Sana maka damo na ta pa refill mag samgyyyy!”'
+      }
+    ];
+
+    const curvedStage = document.getElementById('curvedStage');
+    const dotsContainer = document.getElementById('carouselDots');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const autoplayStatus = document.getElementById('autoplayStatus');
+
+    let activeIndex = 0;
+    const total = slidesData.length;
+    const cardElements = [];
+
+    slidesData.forEach((slide, i) => {
+      const card = document.createElement('div');
+      card.className = 'curved-card';
+      card.innerHTML = `
+        <div class="curved-photo-box">
+          <div class="curved-ambient" id="ambient-${i}" style="background-image: url('${slide.src}');"></div>
+          <img class="curved-img" id="img-${i}" src="${slide.src}" alt="Klyde Birthday Photo ${i + 1}" />
+          <span class="curved-badge">${i + 1} / ${total}</span>
+        </div>
+        <div class="curved-caption">
+          <span contenteditable="true" spellcheck="false">${slide.caption}</span>
+        </div>
+      `;
+
+      // Automatic fallback if extension casing or format differs
+      const imgEl = card.querySelector(`#img-${i}`);
+      const ambientEl = card.querySelector(`#ambient-${i}`);
+      const baseName = slide.src.replace('.png', '');
+      const fallbackExts = ['.PNG', '.jpg', '.jpeg', '.JPG'];
+      let attempt = 0;
+      imgEl.onerror = () => {
+        if (attempt < fallbackExts.length) {
+          const nextSrc = baseName + fallbackExts[attempt++];
+          imgEl.src = nextSrc;
+          ambientEl.style.backgroundImage = `url('${nextSrc}')`;
+        } else {
+          imgEl.style.display = 'none';
+        }
+      };
+
+      card.addEventListener('click', () => {
+        if (i !== activeIndex) {
+          goToSlide(i);
+          resetAutoScroll();
+        }
+      });
+
+      curvedStage.appendChild(card);
+      cardElements.push(card);
+
+      const dot = document.createElement('button');
+      dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', `Photo ${i + 1}`);
+      dot.addEventListener('click', () => {
+        goToSlide(i);
+        resetAutoScroll();
+      });
+      dotsContainer.appendChild(dot);
+    });
+
+    function getCircularOffset(index, current, len) {
+      let diff = index - current;
+      if (diff > len / 2) diff -= len;
+      if (diff < -len / 2) diff += len;
+      return diff;
+    }
+
+    function updateCurvedCarousel() {
+      const isMobile = window.innerWidth < 600;
+      const xSpacing = isMobile ? 145 : 235;
+      const zStep = isMobile ? 130 : 175;
+      const curveAngle = isMobile ? 34 : 38;
+
+      cardElements.forEach((card, i) => {
+        const offset = getCircularOffset(i, activeIndex, total);
+        const absOffset = Math.abs(offset);
+
+        if (absOffset > 2) {
+          card.style.opacity = '0';
+          card.style.pointerEvents = 'none';
+          card.style.transform = `translate3d(${offset * xSpacing}px, 30px, -420px) rotateY(${-offset * curveAngle}deg) scale(0.65)`;
+          card.style.zIndex = 1;
+          card.classList.remove('is-active');
+          return;
+        }
+
+        const translateX = offset * xSpacing;
+        const translateY = absOffset * 14;
+        const translateZ = -absOffset * zStep;
+        const rotateY = -offset * curveAngle;
+        const scale = offset === 0 ? 1 : absOffset === 1 ? 0.84 : 0.7;
+
+        card.style.opacity = offset === 0 ? '1' : absOffset === 1 ? '0.78' : '0.42';
+        card.style.filter = offset === 0 ? 'brightness(1)' : 'brightness(0.72)';
+        card.style.pointerEvents = 'auto';
+        card.style.zIndex = 10 - absOffset;
+        card.style.transform = `translate3d(${translateX}px, ${translateY}px, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
+        card.classList.toggle('is-active', offset === 0);
+      });
+
+      const dots = dotsContainer.querySelectorAll('.carousel-dot');
+      dots.forEach((d, idx) => d.classList.toggle('active', idx === activeIndex));
+    }
+
+    function goToSlide(index) {
+      activeIndex = (index + total) % total;
+      updateCurvedCarousel();
+    }
+
+    prevBtn.addEventListener('click', () => {
+      goToSlide(activeIndex - 1);
+      resetAutoScroll();
+    });
+
+    nextBtn.addEventListener('click', () => {
+      goToSlide(activeIndex + 1);
+      resetAutoScroll();
+    });
+
+    // Smooth Auto-Scroll Engine
+    let autoScrollTimer = null;
+    let isPaused = false;
+
+    function startAutoScroll() {
+      stopAutoScroll();
+      autoScrollTimer = setInterval(() => {
+        if (!isPaused) {
+          goToSlide(activeIndex + 1);
+        }
+      }, 3200);
+    }
+
+    function stopAutoScroll() {
+      if (autoScrollTimer) clearInterval(autoScrollTimer);
+    }
+
+    function resetAutoScroll() {
+      startAutoScroll();
+    }
+
+    curvedStage.addEventListener('mouseenter', () => {
+      isPaused = true;
+      autoplayStatus.textContent = '✦ Paused • Tap Any Side Card or Arrow ✦';
+    });
+
+    curvedStage.addEventListener('mouseleave', () => {
+      isPaused = false;
+      autoplayStatus.textContent = '✦ Auto-Gliding Carousel • Hover or Swipe to Explore ✦';
+    });
+
+    // Touch / Swipe Support
+    let touchStartX = 0;
+    curvedStage.addEventListener('touchstart', (e) => {
+      isPaused = true;
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+
+    curvedStage.addEventListener('touchend', (e) => {
+      const deltaX = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(deltaX) > 36) {
+        goToSlide(deltaX < 0 ? activeIndex + 1 : activeIndex - 1);
+      }
+      setTimeout(() => { isPaused = false; }, 2200);
+    }, { passive: true });
+
+    updateCurvedCarousel();
+    startAutoScroll();
+
+    /* ================= 3. INTERACTIVE 6 VELVET RED ROSES BOUQUET ================= */
+    const roseWishes = [
+      { title: 'Rose I • Happiness', note: 'May your days overflow with good laughs and great memories.' },
+      { title: 'Rose II • Success', note: 'You deserve all the good things in life every goal you’re chasing.' },
+      { title: 'Rose III • Gratitude', note: 'Thank you for letting me be a part of your life and being a real one.' },
+      { title: 'Rose IV • Attitude', note: 'Please be Kind to me!' },
+      { title: 'Rose V • Good Vibes', note: 'May this new chapter bring you peace, blessings, and no stress(no stress sakon).' },
+      { title: 'Rose VI • Cheers', note: 'Happy Birthday, Klyde! Always rooting for you.' }
+    ];
+
+    const rosesGrid = document.getElementById('rosesGrid');
+    const bouquetCounter = document.getElementById('bouquetCounter');
+    let bloomedCount = 0;
+
+    function buildMiniRoseSVG(uid) {
+      return `
+        <svg class="mini-rose-svg" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="mrOuter${uid}" cx="50%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#e82442" />
+              <stop offset="55%" stop-color="#94071e" />
+              <stop offset="100%" stop-color="#360109" />
+            </radialGradient>
+            <radialGradient id="mrInner${uid}" cx="50%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#ff526d" />
+              <stop offset="60%" stop-color="#b50b26" />
+              <stop offset="100%" stop-color="#45010c" />
+            </radialGradient>
+          </defs>
+          <path d="M60 72 Q58 104 62 135" stroke="#10b981" stroke-width="4" stroke-linecap="round" fill="none" />
+          <path d="M59 98 C44 90, 28 94, 24 104 C34 110, 48 108, 59 98 Z" fill="#6ee7b7" />
+          <path d="M61 106 C76 98, 92 102, 96 112 C86 118, 72 116, 61 106 Z" fill="#34d399" />
+          <path d="M60 74 C32 74, 24 46, 38 30 C49 18, 71 18, 82 30 C96 46, 88 74, 60 74 Z" fill="url(#mrOuter${uid})" />
+          <path d="M60 68 C40 66, 36 42, 47 32 C55 24, 65 24, 73 32 C84 42, 80 66, 60 68 Z" fill="url(#mrInner${uid})" />
+          <path d="M60 36 C53 38, 52 46, 58 50 C64 53, 69 46, 65 40 Z" fill="#47010c" />
+        </svg>
+      `;
+    }
+
+    roseWishes.forEach((item, idx) => {
+      const card = document.createElement('div');
+      card.className = 'rose-card';
+      card.innerHTML = `
+        ${buildMiniRoseSVG(idx)}
+        <div class="rose-label">${item.title}</div>
+        <div class="rose-prompt">Tap to bloom</div>
+        <div class="rose-note">“${item.note}”</div>
+      `;
+
+      card.addEventListener('click', () => {
+        if (!card.classList.contains('bloomed')) {
+          card.classList.add('bloomed');
+          bloomedCount++;
+          bouquetCounter.textContent = bloomedCount === 6
+            ? '✦ All 6 Roses Bloomed for Klyde ✦'
+            : `${bloomedCount} of 6 Roses Bloomed`;
+        }
+        const r = card.getBoundingClientRect();
+        scatterPetals(r.left + r.width / 2, r.top + r.height * 0.35, 14);
+      });
+
+      rosesGrid.appendChild(card);
+    });
+
+    /* ================= 4. BIRTHDAY CANDLE WISH FINALE ================= */
+    const candleFlame = document.getElementById('candleFlame');
+    const wishBtn = document.getElementById('wishBtn');
+    const wishMessage = document.getElementById('wishMessage');
+    const cakeStage = document.getElementById('cakeStage');
+    let wished = false;
+
+    function makeBirthdayWish() {
+      const rect = cakeStage.getBoundingClientRect();
+      scatterPetals(rect.left + rect.width / 2, rect.top + 20, 42);
+
+      if (!wished) {
+        wished = true;
+        candleFlame.classList.add('blown-out');
+        wishMessage.classList.add('visible');
+        wishBtn.textContent = 'Relight Candle & Scatter Petals';
+      } else {
+        wished = false;
+        candleFlame.classList.remove('blown-out');
+        wishBtn.textContent = 'Blow Out Candle & Make Your Wish';
+      }
+    }
+
+    wishBtn.addEventListener('click', makeBirthdayWish);
+    cakeStage.addEventListener('click', makeBirthdayWish);
+  </script>
+</body>
+</html>
